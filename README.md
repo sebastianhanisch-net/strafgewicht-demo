@@ -4,7 +4,7 @@
 
 *Hinweis: Die Live- und die GitHub-Adresse stehen schon vor dem Anlegen und Deployen hier; bis dahin führen sie ins Leere.*
 
-Sechstes Stück der Reihe „Reward-Design: Was man belohnt, bekommt man“ in der „Konzepte“-Linie der Website „Sebastian Hanisch – Operations Research und Machine Learning“.
+Sechstes Stück der Reihe „Reward Design: Die Belohnung ist die Stellschraube“ in der „Konzepte“-Linie der Website „Sebastian Hanisch – Operations Research und Machine Learning“.
 Das Vehikel ist ein Lagerroboter im Labyrinth; die Demo steht für sich. Verwandt: [Value Iteration](https://sebastianhanisch-value-iteration-demo.streamlit.app/) (dieselbe exakte Lösung),
 [Hart gegen weich](https://sebastianhanisch-hart-gegen-weich-demo.streamlit.app/) (eine Strafe auf einer Zeitsumme), [Bandit mit Budget](https://sebastianhanisch-bandit-budget-demo.streamlit.app/) und
 [Goodhart-Kurve](https://sebastianhanisch-goodhart-kurve-demo.streamlit.app/). Das folgende Stück „Strafe oder Grenze“ (`strafe-oder-grenze-demo`) stellt die harte Grenze der Strafe gegenüber.
@@ -109,7 +109,7 @@ Alle Zahlen beziehen sich auf dieses Vehikel (10 × 10, 5 % Gefahr, Schritt −1
 
 ## Verifikation
 
-Die Suite hat 344 Tests (`pytest --collect-only -q tests`), alle bestanden auf Windows mit Python 3.14; die Linux-CI läuft mit Python 3.12, ist aber noch nicht gelaufen.
+Die Suite hat 344 Tests (`pytest --collect-only -q tests`), alle bestanden auf Windows mit Python 3.14; die Linux-CI läuft mit Python 3.12 und war für den ersten veröffentlichten Stand grün.
 
 * **Handrechnung** (`tests/test_algorithm.py`): Schwelle 2 bzw. 2,384049 im 8 × 8-Raster; im 2 × 3-Raster mit exakten Brüchen (26540/5329, 721/5329, zwei Knickstellen, Wert −125/16, alle 234 eigentlichen Politiken); SplitMix64.
 * **Orakel** (`tests/test_oracle_strafhoehe.py`): eine unabhängige Modellfassung, alle deterministischen Politiken durchprobiert (3 × 3 und 4 × 4), vergleicht Wertkurve und Schwelle mit der Politik-Iteration und der Formel; die Formel gegen eine unabhängige Breitensuche für 40 Labyrinthe.
