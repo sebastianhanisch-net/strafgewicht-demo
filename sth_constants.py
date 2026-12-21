@@ -1,4 +1,4 @@
-"""Feste Annahmen, Reglergrenzen, Voreinstellungen und Farben der Demo „Wie hoch muss die Strafe sein?“ (strafhoehe-demo, Präfix sth_)."""
+"""Feste Annahmen, Reglergrenzen, Voreinstellungen und Farben der Demo „Wie hoch muss die Strafe sein?“ (strafgewicht-demo, Präfix sth_)."""
 
 # --- Das Vehikel (feste Annahmen; alle Zahlen der Demo gelten nur dafür) -------------------------------------------------------------------------
 RASTER = 10               # 10 x 10 Zellen

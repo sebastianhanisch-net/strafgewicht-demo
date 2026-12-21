@@ -1,6 +1,6 @@
 # Wie hoch muss die Strafe sein? – Streamlit-Demo
 
-**[→ Demo live ausprobieren](https://sebastianhanisch-strafhoehe-demo.streamlit.app/)** · [GitHub](https://github.com/sebastianhanisch-net/strafhoehe-demo)
+**[→ Demo live ausprobieren](https://sebastianhanisch-strafgewicht-demo.streamlit.app/)** · [GitHub](https://github.com/sebastianhanisch-net/strafgewicht-demo)
 
 *Hinweis: Die Live- und die GitHub-Adresse stehen schon vor dem Anlegen und Deployen hier; bis dahin führen sie ins Leere.*
 
