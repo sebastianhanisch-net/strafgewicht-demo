@@ -104,7 +104,7 @@ with st.sidebar:
         hoch = st.toggle("Strafen über 100 zeigen (150 bis 1000)", key="hoch_toggle", on_change=hoch_geaendert,
                          help="Sehr hohe Strafen: hier tritt der Wartetrick auf (Abschnitt 1 und 3).")
         weiter = st.toggle("Roboter läuft nach der Gefahr weiter", key="weiter_toggle",
-                           help="Die Gefahrzelle beendet den Lauf nicht, sie kostet nur die Strafe je Betreten. Dann geht es um das Abkürzen durch die Gefahr, nicht um Selbstmord. Abschnitt 2 gilt nur für absorbierende Gefahr.")
+                           help="Die Gefahrzelle beendet den Lauf nicht, sie kostet nur die Strafe je Betreten. Dann geht es um das Abkürzen durch die Gefahr, nicht darum, den Lauf dort zu beenden. Abschnitt 2 gilt nur für absorbierende Gefahr.")
 
 sync_query_params({"x_slider": x, "p_select": p, "seed_input": int(seed), "xw_select": xw, "hoch_toggle": bool(hoch), "weiter_toggle": bool(weiter)})
 
@@ -130,7 +130,7 @@ with rechts:
     m2.metric("P(Ziel)", U.zahl(a.pz, 3), delta="exakt, mit Rutschen" if p > 0 else "exakt", delta_color="off")
     m3, m4 = st.columns(2)
     if w.gefahr_absorbierend:
-        m3.metric("P(Gefahr)", U.zahl(a.pg, 3), delta="Selbstmord-Wahrscheinlichkeit", delta_color="off")
+        m3.metric("P(Gefahr)", U.zahl(a.pg, 3), delta="Lauf endet in der Gefahr", delta_color="off")
     else:
         m3.metric("Gefahr-Eintritte", U.zahl(a.eintritte, 3), delta="erwartet, ohne Abzinsung", delta_color="off")
     m4.metric("Abstand zur Gefahr", f"{a.wegabstand if a.wegabstand < Ev.BIG else '–'}", delta="Schritte, kleinster auf dem Weg", delta_color="off")
@@ -152,7 +152,7 @@ else:
     if p == 0:
         xs, m, n, v_sicher, gefahr_linie = U.schwelle_formel(w)
         fig = V.build_wertkurve(w, segs, x, xstern=xs, sicher_v=v_sicher, gefahr_linie=gefahr_linie)
-        st.caption("Zwei Geraden über der Strafe: der **sichere Weg** (Wert hängt nicht von *X* ab) und der **Weg durch die nächste Gefahrzelle** (fällt mit *X*). Die dicke Linie ist der bessere von beiden: die Wertkurve *V*\\*(*X*). Ihr Knick ist die Schwelle *X*\\*.")
+        st.caption("Zwei Geraden über der Strafe: der **sichere Weg** (Wert hängt nicht von *X* ab) und der **Weg in die nächste Gefahrzelle** (fällt mit *X*). Die dicke Linie ist der bessere von beiden: die Wertkurve *V*\\*(*X*). Ihr Knick ist die Schwelle *X*\\*.")
     else:
         fig = V.build_wertkurve(w, segs, x)
         st.caption("Die dicke Linie ist der beste erreichbare Wert des Starts bei Strafe *X*. Sie besteht aus geraden Stücken (im Fachteil: konvex); jede Knickstelle (weißer Punkt) ist ein Wechsel der besten Politik.")
@@ -233,8 +233,8 @@ with st.expander("🧮 Beispiel von Hand: die Schwelle und die Treppe"):
     st.markdown(
         r"""
 **Schwelle ohne Rutschen.** Raster $8 \times 8$ ohne Regale, Start unten links, Ziel oben rechts, **eine** Gefahrzelle zwei Schritte vom Start entfernt. Der sichere Weg hat $n = 14$ Schritte, der Weg bis zur Gefahrzelle $m = 2$.
-Mit $\gamma = 1$: sicher $-14 + 10 = -4$, durch die Gefahr $-2 - X$. Gleichheit bei **$X^* = 14 - 10 - 2 = 2$**.
-Mit $\gamma = 0{,}99$: sicher $-4{,}350208$, durch die Gefahr $-1{,}99 - 0{,}99\,X$, also **$X^* = 2{,}384049$**. Bei $X = 3$ geht der Weg ins Ziel (14 Schritte), bei $X = 2$ noch in die Gefahr (2 Schritte).
+Mit $\gamma = 1$: sicher $-14 + 10 = -4$, in die Gefahr $-2 - X$. Gleichheit bei **$X^* = 14 - 10 - 2 = 2$**.
+Mit $\gamma = 0{,}99$: sicher $-4{,}350208$, in die Gefahr $-1{,}99 - 0{,}99\,X$, also **$X^* = 2{,}384049$**. Bei $X = 3$ geht der Weg ins Ziel (14 Schritte), bei $X = 2$ noch in die Gefahr (2 Schritte).
 
 **Treppe mit Rutschen.** Raster $2 \times 3$, oben links frei, oben Mitte Gefahr, oben rechts Ziel; unten Start, Mitte, rechts frei; $p = 0{,}2$, $\gamma = 1$. Die Politik „Start Osten, Mitte Osten, rechts Norden, oben links Süden“ hat im Start den Wert $26540/5329 = 4{,}98$
 und die Wahrscheinlichkeit $721/5329 = 0{,}135$, in der Gefahr zu enden, unabhängig von $X$. Rechnet man alle $4^4 = 256$ deterministischen Politiken der vier freien Zustände aus, hat die obere Hülle **zwei Knickstellen bei $X = 11105/128 \approx 86{,}76$ und $X = 1525/16 \approx 95{,}31$**:
@@ -286,7 +286,7 @@ Die Belohnung ist $-1$ je Schritt, $+10$ beim Betreten des Ziels, $-X$ beim Betr
 | $V_\pi(X)$ | Wert des Starts unter der Politik $\pi$ bei Strafe $X$ |
 | $D_G(\pi)$ | abgezinste Wahrscheinlichkeit, in der Gefahr zu enden |
 
-**Schwelle ohne Rutschen** (eigene Herleitung für dieses Vehikel, keine Fundstelle): der sichere Weg hat den Wert $V_{\text{sicher}} = -S_n + 10\,\gamma^{\,n-1}$, der Weg durch die nächste Gefahrzelle $V_{\text{Gefahr}}(X) = -S_m - \gamma^{\,m-1} X$. Gleichheit bei
+**Schwelle ohne Rutschen** (eigene Herleitung für dieses Vehikel, keine Fundstelle): der sichere Weg hat den Wert $V_{\text{sicher}} = -S_n + 10\,\gamma^{\,n-1}$, der Weg in die nächste Gefahrzelle $V_{\text{Gefahr}}(X) = -S_m - \gamma^{\,m-1} X$. Gleichheit bei
 
 $$X^* = \max\!\Big(0,\ \frac{S_n - 10\,\gamma^{\,n-1} - S_m}{\gamma^{\,m-1}}\Big).$$
 
@@ -305,7 +305,7 @@ Die App sucht die Knickstellen per Bisektion: ein Knick zählt, wenn $V^*(X')$ d
 
 **Wartetrick:** bei sehr hoher Strafe kann die beste Politik an einer Wand (Rand des Rasters oder Regal) stehen bleiben (gewählte Richtung gegen die Wand) oder zwischen zwei Zellen hin und her gehen und warten, bis ein Rutscher den Roboter weiterträgt; der geplante Weg kreist dann, obwohl das Ziel mit großer Wahrscheinlichkeit erreicht wird.
 
-**Was die Literatur dazu sagt** (nur als gelesene Sätze, Beweise nicht durchgearbeitet): Achiam u. a. (2017, Experiment `8.3`) testen in ihrer Umgebung feste Strafkoeffizienten 1, 5 und 50: 1 führte zu massiven Verletzungen der Nebenbedingung, 5 zu Politiken, die nie Belohnung lernen.
+**Was die Literatur dazu sagt** (nur die genannten Stellen gelesen): Achiam u. a. (2017, Experiment `8.3`) testen in ihrer Umgebung feste Strafkoeffizienten 1, 5 und 50: 1 führte zu massiven Verletzungen der Nebenbedingung, 5 zu Politiken, die nie Belohnung lernen.
 Tessler u. a. (2019, Abschnitt 5.2.4) beschreiben, dass sich ein fester Strafkoeffizient je Umgebung sehr unterschiedlich verhält. Beides sind Aussagen über andere Umgebungen und Lernverfahren und belegen keine Zahl dieser Demo.
 Randløv und Alstrøm (1998) berichten ein verwandtes Phänomen mit umgekehrtem Vorzeichen: eine positive Belohnung wog die Strafe fürs Umfallen auf.
         """

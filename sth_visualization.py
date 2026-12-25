@@ -89,7 +89,7 @@ def _wert_linien(segs, xmax):
 
 
 def build_wertkurve(w, segs, X, xstern=None, sicher_v=None, gefahr_linie=None, xmax=None):
-    """Bild 2a: der Wert des Startzustands über der Strafe. Hülle V*(X) dick; bei p = 0 zusätzlich die beiden Geraden (sicherer Weg, Weg durch die nächste Gefahrzelle) und ihr Schnitt X*."""
+    """Bild 2a: der Wert des Startzustands über der Strafe. Hülle V*(X) dick; bei p = 0 zusätzlich die beiden Geraden (sicherer Weg, Weg in die nächste Gefahrzelle) und ihr Schnitt X*."""
     if xmax is None:
         xmax = 25.0 if w.p == 0 else 100.0
     fig = go.Figure()
@@ -97,7 +97,7 @@ def build_wertkurve(w, segs, X, xstern=None, sicher_v=None, gefahr_linie=None, x
         fig.add_trace(go.Scatter(x=[0, xmax], y=[sicher_v, sicher_v], mode="lines", name="sicherer Weg", line=dict(color=C.FARBE_ZIEL, width=2, dash="dash")))
     if gefahr_linie is not None:
         v0, steigung = gefahr_linie
-        fig.add_trace(go.Scatter(x=[0, xmax], y=[v0, v0 + steigung * xmax], mode="lines", name="Weg durch die nächste Gefahrzelle", line=dict(color=C.FARBE_GEFAHR, width=2, dash="dash")))
+        fig.add_trace(go.Scatter(x=[0, xmax], y=[v0, v0 + steigung * xmax], mode="lines", name="Weg in die nächste Gefahrzelle", line=dict(color=C.FARBE_GEFAHR, width=2, dash="dash")))
     xs, ys = _wert_linien(segs, xmax)
     fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name="bester Wert V*(X)", line=dict(color=C.FARBE_WEG, width=4)))
     kn = [s for s in segs[1:] if s.x <= xmax]
@@ -144,7 +144,7 @@ def _achse_gitter(fig):
 def build_anteile(anteil, X):
     """Bild 3a: Anteil der Labyrinthe, deren geplanter Weg im Ziel, in der Gefahr oder im Kreis endet, über das Strafgitter (gestapelt). `anteil`: {'z','g','k'} -> Array über das Gitter."""
     fig = go.Figure()
-    for a, name in (("z", "Ziel"), ("g", "Gefahr (Selbstmord)"), ("k", "kreist (Wartetrick)")):
+    for a, name in (("z", "Ziel"), ("g", "Gefahr (Lauf endet)"), ("k", "kreist (Wartetrick)")):
         fig.add_trace(go.Bar(x=list(range(len(C.XS))), y=anteil[a], name=name, marker_color=C.FARBE_AUSGANG[{"z": "ziel", "g": "gefahr", "k": "kreis"}[a]],
                              hovertemplate="%{y:.3f}<extra>" + name + "</extra>"))
     fig.update_layout(barmode="stack")

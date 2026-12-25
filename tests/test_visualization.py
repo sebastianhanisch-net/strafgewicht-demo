@@ -55,7 +55,7 @@ def test_wertkurve_p0_hat_zwei_geraden_und_den_knick():
     segs = Ev.huelle(w)
     xs, m, n, v_sicher, gl = schwelle_formel(w)
     fig = V.build_wertkurve(w, segs, 2, xstern=xs, sicher_v=v_sicher, gefahr_linie=gl)
-    assert [t.name for t in fig.data] == ["sicherer Weg", "Weg durch die nächste Gefahrzelle", "bester Wert V*(X)", "Knickstelle (Politikwechsel)"]
+    assert [t.name for t in fig.data] == ["sicherer Weg", "Weg in die nächste Gefahrzelle", "bester Wert V*(X)", "Knickstelle (Politikwechsel)"]
     assert len(fig.data[3].x) == 1 and fig.data[3].x[0] == pytest.approx(xs, abs=1e-5)
     # die Hülle ist das Maximum der beiden Geraden (Orakel für p = 0)
     for X in (0.0, 1.0, 2.3, 3.0, 10.0):

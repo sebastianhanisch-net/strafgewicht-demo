@@ -46,7 +46,7 @@ PRESETS = {
     "Roboter läuft weiter": dict(x=1, p=0.1, seed=5000, xw=100, hoch=False, weiter=True),
 }
 PRESET_HELP = {
-    "Strafe knapp zu klein": "Ohne Rutschen, Strafe 2 bei Schwelle 2,38: der Roboter nimmt den kürzeren Weg durch die Gefahrzelle.",
+    "Strafe knapp zu klein": "Ohne Rutschen, Strafe 2 bei Schwelle 2,38: der Roboter läuft in die Gefahrzelle und beendet dort den Lauf, statt den längeren sicheren Weg zum Ziel zu nehmen.",
     "Gefahr zwei Schritte vom Start": "Die Gefahrzelle liegt nur zwei Schritte vom Start entfernt: der Umweg kostet viel, die Schwelle ist hoch (6,19).",
     "Keine Strafe nötig": "Die nächste Gefahrzelle liegt so weit weg, dass der sichere Weg auch ohne Strafe der bessere ist (Schwelle 0).",
     "Schwelle über 10": "Eine Gefahrzelle direkt neben dem Start: auch die Strafe 10, so hoch wie die Zielbelohnung, genügt nicht.",
@@ -64,7 +64,7 @@ FARBE_WEG = "#111827"
 FARBE_FREI = "#f3f4f6"
 FARBE_AUSGANG = {"ziel": "#2ca02c", "gefahr": "#d62728", "kreis": "#ff7f0e"}
 FARBE_LINIE = ("#1f77b4", "#d62728", "#2ca02c", "#9467bd")
-AUSGANG_NAMEN = {"ziel": "Ziel", "gefahr": "Gefahr (Selbstmord)", "kreis": "kreist"}
+AUSGANG_NAMEN = {"ziel": "Ziel", "gefahr": "Gefahr", "kreis": "kreist"}
 
 # Lücken der Hülle für die Messung „Wie hängt die Knickzahl an der Lücke?“ (Labyrinthe je Block: die ersten N_LUECKE)
 LUECKEN = (1e-3, 1e-5, 1e-7, 1e-9)

@@ -76,7 +76,7 @@ Alle Zahlen beziehen sich auf dieses Vehikel (10 × 10, 5 % Gefahr, Schritt −1
 ### Wenn der Roboter nach der Gefahr weiterläuft (Block A, 200 Labyrinthe)
 
 * Erwartete Zahl der Gefahr-Eintritte (ohne Abzinsung) bei *X* = 0 / 1 / 3 / 5 / 20 / 100 / 1000: *p* = 0: 0,685 / 0,060 / 0,005 / 0,000 / 0,000 / 0,000 / 0,000; *p* = 0,1: 0,848 / 0,165 / 0,073 / 0,058 / 0,054 / 0,040 / 0,001; *p* = 0,2: 0,931 / 0,313 / 0,182 / 0,148 / 0,117 / 0,038 / 0,000.
-* Bei *X* = 100 erreicht die beste Politik das Ziel vom Start aus nicht sicher in 0 / 7 / 3, bei *X* = 1000 in 0 / 4 / 4 von 200 Labyrinthen (*p* = 0 / 0,1 / 0,2), bei den kleineren Strafen der Tabelle in keinem. Bei *X* = 1000 erreicht die beste Politik das Ziel vom Start aus nicht sicher in 0 / 4 / 4 von 200 Labyrinthen (*p* = 0 / 0,1 / 0,2); solche Labyrinthe fehlen im jeweiligen Mittelwert.
+* Bei *X* = 100 erreicht die beste Politik das Ziel vom Start aus nicht sicher in 0 / 7 / 3, bei *X* = 1000 in 0 / 4 / 4 von 200 Labyrinthen (*p* = 0 / 0,1 / 0,2), bei den kleineren Strafen der Tabelle in keinem. Solche Labyrinthe fehlen im jeweiligen Mittelwert.
 
 | Zahl | Test in `tests/test_claims.py` |
 |---|---|

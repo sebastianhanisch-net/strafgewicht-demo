@@ -60,14 +60,14 @@ def verdikt_weg(w, a, X):
         if a.ausgang == "kreis":
             return "warning", f"Der geplante Weg **kreist**: {kreis_satz(w, a)}, statt zum Ziel zu gehen (Wartetrick)."
         if a.ausgang == "gefahr":
-            return "warning", (f"Die Strafe {zahl(X, 1)} liegt **unter der Schwelle X\\* = {zahl(xs)}**: der Roboter geht den kürzeren Weg durch die Gefahrzelle ({schritte(m)} bis dorthin, "
-                               f"der sichere Weg hat {schritte(n)}).")
+            return "warning", (f"Die Strafe {zahl(X, 1)} liegt **unter der Schwelle X\\* = {zahl(xs)}**: der Roboter läuft in die Gefahrzelle und beendet dort den Lauf ({schritte(m)} bis dorthin, "
+                               f"der sichere Weg zum Ziel hat {schritte(n)}).")
         if xs == 0:
             return "success", f"**Keine Strafe nötig:** die Gefahrzelle liegt {schritte(m)} entfernt, der sichere Weg ({schritte(n)}) ist schon ohne Strafe der bessere (Schwelle X\\* = 0)."
         return "success", (f"Die Strafe {zahl(X, 1)} liegt **über der Schwelle X\\* = {zahl(xs)}**: der Roboter nimmt den sicheren Weg ({schritte(n)}). "
                            "Mehr Strafe ändert den Weg nicht mehr.")
     if a.ausgang == "gefahr":
-        return "warning", (f"Der geplante Weg endet **in der Gefahr** (Selbstmord). Mit Rutschen p = {zahl(w.p, 1)} erreicht der Roboter das Ziel mit Wahrscheinlichkeit P(Ziel) = {zahl(a.pz, 3)} "
+        return "warning", (f"Der geplante Weg endet **in der Gefahr**, dort endet auch der Lauf. Mit Rutschen p = {zahl(w.p, 1)} erreicht der Roboter das Ziel mit Wahrscheinlichkeit P(Ziel) = {zahl(a.pz, 3)} "
                            f"und endet mit P(Gefahr) = {zahl(a.pg, 3)} in der Gefahr.")
     if a.ausgang == "kreis":
         return "warning", (f"Der geplante Weg **kreist**: {kreis_satz(w, a)} und wartet, bis ihn ein Rutscher weiterträgt (Wartetrick). Er erreicht das Ziel trotzdem mit P(Ziel) = {zahl(a.pz, 3)}, "
@@ -85,8 +85,8 @@ def verdikt_schwelle(w, segs, X):
     if w.p == 0:
         xs, m, n, _, _ = schwelle_formel(w)
         if xs == 0:
-            return "success", f"Die Wertkurve hat **keinen Knick**: schon bei Strafe 0 ist der sichere Weg ({schritte(n)}) besser als der Weg durch die Gefahr ({schritte(m)})."
-        return "info", (f"**Ein Knick bei X\\* = {zahl(xs)}:** darunter ist der Weg durch die Gefahr der beste, darüber der sichere Weg. Die Schwelle steigt mit dem sicheren Weg ({schritte(n)}) "
+            return "success", f"Die Wertkurve hat **keinen Knick**: schon bei Strafe 0 ist der sichere Weg ({schritte(n)}) besser als der Weg in die Gefahr ({schritte(m)})."
+        return "info", (f"**Ein Knick bei X\\* = {zahl(xs)}:** darunter ist der Weg in die Gefahr der beste, darüber der sichere Weg. Die Schwelle steigt mit dem sicheren Weg ({schritte(n)}) "
                         f"und sinkt mit dem Abstand der Gefahr ({schritte(m)}).")
     if k["knicke"] == 0:
         return "info", "Die Wertkurve hat in diesem Labyrinth **keinen Knick** bis X = 3000: die Politik ändert sich nie."
