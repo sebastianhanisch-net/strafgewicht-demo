@@ -70,6 +70,17 @@ Weiter unten: **Wo liegt die Schwelle?**, **alle Labyrinthe**, **die wahre Straf
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/strafe-zu-niedrig-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter fährt durch ein Labyrinth zum Ziel. Manche Felder sind **gefährlich**: Wer sie betritt, zahlt eine Strafe, und die Fahrt endet. Weil jeder Schritt Punkte kostet, kann eine zu kleine Strafe den Roboter dazu bringen, **absichtlich** in die Gefahr zu fahren. Ohne Rutschen lässt sich die nötige Mindeststrafe ausrechnen. Mit rutschigem Boden gibt es keine einzelne Grenze, und eine sehr hohe Strafe kann dazu führen, dass der Roboter an einer Wand **wartet**, bis ihn ein Rutscher weiterträgt. Die Demo rechnet beides aus, ohne dass der Roboter etwas lernt. Die Aussagen gelten für die gemessenen Labyrinthe, nicht allgemein.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/strafe-zu-niedrig-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So ist die Demo aufgebaut", expanded=True):
     st.markdown(
         """
@@ -270,6 +281,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/strafe-zu-niedrig-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Labyrinth mit Start, Ziel und Gefahrzellen, in dem jeder Schritt Punkte kostet und der Roboter manchmal quer rutscht, dazu die Höhe der Strafe $X$. Gesucht ist der Plan mit den im Mittel meisten Punkten und wie er sich ändert, wenn $X$ wächst.
+
+| Symbol | Bedeutung |
+|---|---|
+| $X$, $X_w$ | gewählte und wahre Strafe |
+| $p$ | Wahrscheinlichkeit, quer statt geradeaus zu rutschen |
+| $n$, $m$ | Schritte des kürzesten sicheren Weges und bis zur nächsten Gefahrzelle |
+| $X^*$ | Schwelle ohne Rutschen: ab dort ist der sichere Weg der beste |
+| $V^*(X)$ | Wert des Starts unter dem besten Plan bei Strafe $X$ |
+| $D_G$ | abgezinste Wahrscheinlichkeit, in der Gefahr zu enden |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/strafe-zu-niedrig-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** Gegeben sind ein Raster mit Regalen, Start $s_0$, Ziel $z$ und einer Menge $G$ von Gefahrzellen; die Aktionen sind Norden, Osten, Süden, Westen. Mit Wahrscheinlichkeit $1 - p$ führt die gewählte Richtung aus, mit $p/2$ je Querrichtung.
